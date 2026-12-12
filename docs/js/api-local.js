@@ -19,9 +19,13 @@
 
   /* The sample post's text cover, pinned to this exact file on purpose (it happens to be
      the first entry of data/text-covers.js today) - not resolved from that manifest at
-     runtime, so regenerating the manifest never changes the sample post's cover. */
+     runtime, so regenerating the manifest never changes the sample post's cover.
+     A text post's card draws its background from coverUrl (coverParams.backgroundUrl is
+     only used for the detail/transition layers), so both carry the same image. */
   var DEMO_COVER =
     "assets/media/text-cover/8b5c9e562923b8d221eed73eb67f6124ec94d70edbefc864ad24d481d5699375.png";
+  /* the image's own aspect ratio, 1229x844 */
+  var DEMO_ASPECT = 1229 / 844;
 
   function demoPost() {
     return {
@@ -29,8 +33,8 @@
       type: "text",
       title: "Somewhere...\n某个角落里...",
       content: ":1xNn::1xNn::1xNn:这里，怎么有一台终端？",
-      coverUrl: null,
-      coverAspectRatio: null,
+      coverUrl: DEMO_COVER,
+      coverAspectRatio: DEMO_ASPECT,
       coverParams: {
         type: "text",
         coordinateText: "",
@@ -81,6 +85,32 @@
     return target;
   }
 
+  /* A store saved before the sample post had a cover keeps its coverless copy forever,
+     because the sample post is user data once stored. Fill the cover in when both cover
+     fields are still empty, so the fix shows up without clearing the browser data -
+     a cover that is already set (or was deliberately cleared after being set) is left
+     alone, since only the completely blank case is upgraded. */
+  function upgradeDemoPost(target) {
+    (target.posts || []).forEach(function (p) {
+      if (String(p.id) !== DEMO_POST_ID) return;
+      var cp = p.coverParams || {};
+      if (p.coverUrl || cp.backgroundUrl) return;
+      p.coverUrl = DEMO_COVER;
+      p.coverAspectRatio = DEMO_ASPECT;
+      p.coverParams = cp;
+      cp.type = cp.type || "text";
+      cp.coordinateText = cp.coordinateText || "";
+      cp.backgroundUrl = DEMO_COVER;
+      if (cp.gradientColor == null) cp.gradientColor = "#23c7c9";
+      if (cp.textColor == null) cp.textColor = "#ffffff";
+      if (cp.fontSize == null) cp.fontSize = 40;
+      if (cp.maskRange == null) cp.maskRange = 94;
+      if (cp.maskOpacity == null) cp.maskOpacity = 100;
+      if (cp.backgroundBlur == null) cp.backgroundBlur = 0;
+    });
+    return target;
+  }
+
   function load() {
     if (store) return store;
     try {
@@ -90,6 +120,7 @@
         if (parsed && Array.isArray(parsed.posts)) {
           if (!parsed.mode) parsed.mode = "pure";
           markSeeds(parsed);
+          upgradeDemoPost(parsed);
           store = parsed;
           return store;
         }
