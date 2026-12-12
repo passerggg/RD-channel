@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="cache-control" content="no-cache">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="renderer" content="webkit">
+<meta name="force-rendering" content="webkit">
+<meta name="viewport" content="user-scalable=no,initial-scale=1,maximum-scale=1,minimum-scale=1,width=device-width,height=device-height,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
+<title>罗德岛动态频道 - Rhodes Island Communication Channel</title>
+<link href="favicon.png" rel="icon">
+<link href="assets/index.css" rel="stylesheet">
+<script src="assets/react.js"></script>
+<script src="assets/react-dom.js"></script>
+</head>
+<body>
+<div id="startup-cover"></div>
+<div id="root"></div>
+<script>
+/* The page refuses to load without a u8_token in the URL; the local API accepts any value. */
+(function () {
+  try {
+    var u = new URL(window.location.href);
+    if (!u.searchParams.get("u8_token")) {
+      u.searchParams.set("u8_token", "local-demo");
+      window.history.replaceState({}, "", u.toString());
+    }
+  } catch (e) {}
+})();
+</script>
+<script src="js/file-compat.js"></script>
+<script src="js/wvsdk-stub.js"></script>
+<script src="data/dataset.js"></script>
+<script src="js/api-local.js"></script>
+<script src="js/editor.js"></script>
+<script defer src="assets/index.js"></script>
+</body>
+</html>
