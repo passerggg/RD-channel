@@ -28,6 +28,7 @@
     ".rd-row textarea{min-height:86px;resize:vertical}",
     ".rd-item{border:1px solid #ececec;border-radius:10px;padding:9px 10px;margin-bottom:8px;display:flex;gap:10px;align-items:center}",
     ".rd-item img{width:44px;height:44px;object-fit:cover;border-radius:6px;background:#eee;flex:none}",
+    ".rd-item .ph{width:44px;height:44px;border-radius:6px;background:#eee;flex:none}",
     ".rd-item .meta{flex:1;min-width:0}",
     ".rd-item .t{font-size:12px;color:#888}",
     ".rd-item .c{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
@@ -833,7 +834,7 @@
     });
 
     if (state.tab === "posts") {
-      var mode = store.mode || "native";
+      var mode = store.mode || "pure";
       body.appendChild(el("div", { "class": "rd-row" }, [
         el("label", null, ["模式"]),
         btn("纯净", function () { api.setMode("pure"); persist("已切换到纯净模式"); }, mode === "pure" ? "primary" : ""),
@@ -843,19 +844,24 @@
       body.appendChild(el("div", { "class": "rd-hint" }, ["共 " + store.posts.length + " 条帖子，修改后页面自动刷新。"]));
       store.posts.forEach(function (p, i) {
         var cover = p.coverUrl || (p.assets && p.assets[0] && p.assets[0].url) || "";
-        body.appendChild(el("div", { "class": "rd-item" }, [
-          el("img", { src: cover }),
+        var item = el("div", { "class": "rd-item" });
+        if (cover) item.appendChild(el("img", { src: cover }));
+        else item.appendChild(el("div", { "class": "ph" }));
+        item.appendChild(
           el("div", { "class": "meta" }, [
             el("div", { "class": "t" }, [(p.author && p.author.name) || "匿名", " · ", p.type, p.isFavorited ? " · 已收藏" : ""]),
             el("div", { "class": "c" }, [(p.content || "").replace(/\s+/g, " ") || "（无正文）"])
-          ]),
+          ])
+        );
+        item.appendChild(
           el("div", { "class": "ops" }, [
             el("button", { onclick: function () { openForm(p); } }, ["编辑"]),
             el("button", { onclick: function () { move(i, -1); } }, ["上移"]),
             el("button", { onclick: function () { move(i, 1); } }, ["下移"]),
             el("button", { onclick: function () { remove(p); } }, ["删除"])
           ])
-        ]));
+        );
+        body.appendChild(item);
       });
     } else if (state.tab === "account") {
       var nick = el("input", { type: "text", value: (store.profile && store.profile.nickname) || "" });

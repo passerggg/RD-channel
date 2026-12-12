@@ -11,11 +11,49 @@
 
   function clone(v) { return JSON.parse(JSON.stringify(v)); }
 
+  /* A first visit starts in the pure mode with this one sample post: a plain text post,
+     no images and no avatar, everything else at the editor's default values.
+     It is not a seed (seed: false), so it stays visible in the pure mode, and it lives
+     here instead of data/dataset.js so that updating the official dataset keeps it. */
+  var DEMO_POST_ID = "DemoTerminalPost001";
+
+  function demoPost() {
+    return {
+      id: DEMO_POST_ID,
+      type: "text",
+      title: null,
+      content: ":1xNn::1xNn::1xNn:这里，怎么有一台终端？",
+      coverUrl: null,
+      coverAspectRatio: null,
+      coverParams: {
+        type: "text",
+        coordinateText: "",
+        backgroundUrl: "",
+        gradientColor: "#23c7c9",
+        textColor: "#ffffff",
+        fontSize: 40,
+        maskRange: 94,
+        maskOpacity: 100,
+        backgroundBlur: 0
+      },
+      assets: [],
+      author: { name: "博士", avatar: "" },
+      displayParams: { authorNameColor: null, detailAuthorNameColor: null },
+      likedBy: [],
+      categories: [],
+      isFavorited: false,
+      isNew: false,
+      seed: false
+    };
+  }
+
   function defaultData() {
     var d = window.__RD_CHANNEL_DATA__ || { categories: [], emojis: {}, posts: [] };
     var posts = clone(d.posts || []).map(function (p) { p.seed = true; return p; });
+    var hasDemo = posts.some(function (p) { return String(p.id) === DEMO_POST_ID; });
+    if (!hasDemo) posts.unshift(demoPost());
     return {
-      mode: "native",
+      mode: "pure",
       profile: { nickname: "罗德岛干员", uid: "local-uid" },
       categories: clone(d.categories || []),
       emojis: clone(d.emojis || {}),
@@ -44,7 +82,7 @@
       if (raw) {
         var parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.posts)) {
-          if (!parsed.mode) parsed.mode = "native";
+          if (!parsed.mode) parsed.mode = "pure";
           markSeeds(parsed);
           store = parsed;
           return store;
@@ -280,8 +318,10 @@
     store: load,
     save: save,
     reset: reset,
-    setStore: function (next) { store = next; if (!store.mode) store.mode = "native"; markSeeds(store); return save(); },
-    getMode: function () { return load().mode || "native"; },
+    setStore: function (next) { store = next; if (!store.mode) store.mode = "pure"; markSeeds(store); return save(); },
+    getMode: function () { return load().mode || "pure"; },
+    DEMO_POST_ID: DEMO_POST_ID,
+    demoPost: demoPost,
     setMode: function (m) { load().mode = (m === "pure" ? "pure" : "native"); return save(); },
     STORE_KEY: STORE_KEY,
     log: LOG
