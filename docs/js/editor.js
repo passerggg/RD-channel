@@ -20,6 +20,7 @@
     "#rd-ed-body{padding:12px 14px;overflow:auto;flex:1}",
     "#rd-ed-foot{padding:10px 14px;border-top:1px solid #ececec;display:flex;gap:8px;flex-wrap:wrap;background:#fafafa}",
     ".rd-btn{border:1px solid #d8d8d8;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}",
+    ".rd-btn:disabled{opacity:.55;cursor:default}",
     ".rd-btn.primary{background:#23c7c9;border-color:#23c7c9;color:#fff}",
     ".rd-btn.danger{color:#c0392b;border-color:#f0c9c4}",
     ".rd-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}",
@@ -93,7 +94,45 @@
     ".rd-pane-preview .rd-pane-head{background:#f2f2f2;border-bottom-color:#e8e8e8;color:#555}",
     ".rd-preview{padding:9px 10px;min-height:76px;max-height:240px;overflow:auto}",
     ".rd-preview-empty{color:#a8b4b4;font-size:12px;font-style:italic}",
-    ".rd-preview-text{font-family:SourceCodePro-Medium,SourceHanSansCN-Medium,sans-serif;color:#161616;font-size:15px;line-height:1.6}"
+    ".rd-preview-text{font-family:SourceCodePro-Medium,SourceHanSansCN-Medium,sans-serif;color:#161616;font-size:15px;line-height:1.6}",
+    /* ---------- 文字贴封面：紧凑设置 + 真实渲染预览 ---------- */
+    ".rd-cover{display:flex;flex-direction:column;gap:9px}",
+    ".rd-cover-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#6f7f7f;font-size:11px;margin-bottom:5px}",
+    ".rd-cover-title{display:block;width:100%;box-sizing:border-box;border:1px solid #dcdcdc;border-radius:8px;padding:6px 9px;min-height:50px;max-height:82px;resize:vertical;font:inherit;line-height:1.45;background:#fff;color:#1b1b1b}",
+    ".rd-cover-title:focus{outline:0;background:#fffffd;box-shadow:inset 0 0 0 2px rgba(35,199,201,.18)}",
+    ".rd-cover-bgs{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin}",
+    ".rd-cover-thumb{position:relative;flex:none;width:64px;height:46px;border:2px solid #e2e2e2;border-radius:9px;background:#f2f4f4;padding:0;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;font:inherit;color:#6f7f7f}",
+    ".rd-cover-thumb img{width:100%;height:100%;object-fit:cover;display:block}",
+    ".rd-cover-thumb:hover{border-color:#9ee6e7}",
+    ".rd-cover-thumb.on{border-color:#23c7c9;box-shadow:0 0 0 2px rgba(35,199,201,.22)}",
+    ".rd-cover-thumb.rd-cover-none{flex-direction:column;font-size:10px;line-height:1.2;color:#8a9797;background:#f6f8f8}",
+    ".rd-cover-thumb.rd-cover-upload{flex-direction:column;gap:0;color:#177f80;background:#eefafa;border-style:dashed;font-size:10px;line-height:1.2}",
+    ".rd-cover-thumb.rd-cover-upload b{font-size:18px;font-weight:400;line-height:17px}",
+    ".rd-cover-link{display:flex;align-items:center;gap:6px;margin-top:5px}",
+    ".rd-cover-link label{flex:none;color:#8a9797;font-size:11px}",
+    ".rd-cover-link input{flex:1;min-width:0;border:1px solid #e0e0e0;border-radius:7px;padding:5px 8px;font:inherit;font-size:12px;background:#fff;color:#1b1b1b}",
+    ".rd-cover-link input:focus{outline:0;border-color:#9ee6e7}",
+    ".rd-cover-label-right{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0;flex-wrap:wrap}",
+    ".rd-link-toggle{border:0;background:none;color:#177f80;font:inherit;font-size:11px;line-height:1;cursor:pointer;padding:0;text-decoration:underline;flex:none}",
+    ".rd-link-toggle:hover{color:#0c9a9c}",
+    ".rd-cover-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}",
+    ".rd-cover-cols>div{min-width:0}",
+    ".rd-cover .rd-palette{gap:4px}",
+    ".rd-cover .rd-swatch{width:18px;height:18px;border-radius:5px}",
+    ".rd-cover .rd-swatch.on{box-shadow:0 0 0 2px #fff,0 0 0 4px #23c7c9;transform:scale(1.06)}",
+    ".rd-cover .rd-color-row{margin-top:5px;gap:5px}",
+    ".rd-cover .rd-color-row input[type=color]{width:26px;height:22px}",
+    ".rd-cover .rd-color-row input[type=text]{width:82px;padding:3px 5px;font-size:11px}",
+    ".rd-cover-size{display:flex;align-items:center;gap:6px;color:#6f7f7f;font-size:11px}",
+    ".rd-cover-size label{flex:none}",
+    ".rd-cover-size input[type=number]{width:76px;border:1px solid #dcdcdc;border-radius:7px;padding:5px 7px;font:inherit;font-size:12px;background:#fff;color:#1b1b1b}",
+    ".rd-cover-size input[type=number]:focus{outline:0;border-color:#9ee6e7}",
+    ".rd-cover-preview{border:1px solid #e3eaea;border-radius:11px;background:#f4f7f7;padding:9px;margin-top:2px}",
+    ".rd-cover-preview .rd-cover-label{margin-bottom:7px}",
+    ".rd-cover-stage{width:min(100%,360px);margin:0 auto;border-radius:8px;overflow:hidden;box-shadow:0 4px 14px rgba(23,70,70,.12)}",
+    ".rd-cover-stage svg{display:block;width:100%;height:auto;border-radius:8px}",
+    ".rd-cover-stage .W6RWE0{width:176px}",
+    ".rd-cover-stage .nHGeUO{max-width:420px}"
   ].join("");
 
   function el(tag, attrs, kids) {
@@ -312,8 +351,8 @@
     return span;
   }
 
-  function markupNode(markup, emojis) {
-    var box = el("div", { "class": "Dc0e4t rd-preview-text" });
+  function markupNode(markup, emojis, className) {
+    var box = el("div", { "class": "Dc0e4t" + (className ? " " + className : " rd-preview-text") });
     var lines = markupLines(markup);
     lines.forEach(function (line, i) {
       var lineEl = el("span", line.centered ? { "class": "rLQJAK" } : null);
@@ -597,6 +636,255 @@
     return node;
   }
 
+  /* ================= 文字帖封面：素材库 / 色板 / 实时预览 =================
+     The cover is the same 741x509 SVG the channel renders: a background canvas
+     (fallback rect + image + gradient wash) and a content canvas whose
+     foreignObject holds the logo and the cover text. The preview reuses the
+     official class names (SM_Lv0 / GAh5G_ / Z_wxUf / W6RWE0 / nHGeUO), so the
+     font fallback, spacing and text color are the real ones, not a mock-up. */
+
+  var COVER_W = 741, COVER_H = 509;
+  var COVER_PREFIX = "assets/media/text-cover/";
+  var COVER_LOGO = "assets/imgs/post-cover-logo.fc1f0e.png";
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var XLINK_NS = "http://www.w3.org/1999/xlink";
+  var coverPreviewSeq = 0;
+
+  var COVER_GRADIENT_SWATCHES = [
+    "#23c7c9", "#0ec0cb", "#4a90e2", "#5f27cd", "#e056fd", "#eb3b5a",
+    "#fa8231", "#f7b731", "#20bf6b", "#8854d0", "#161616", "#d9d9d9"
+  ];
+  var COVER_TEXT_SWATCHES = [
+    "#ffffff", "#f7f7f7", "#d9d9d9", "#8c8c8c", "#161616", "#23c7c9",
+    "#0ec0cb", "#4a90e2", "#f7b731", "#eb3b5a", "#20bf6b", "#e056fd"
+  ];
+
+  function coverFontSize(value) {
+    var n = parseInt(value, 10);
+    if (!isFinite(n)) n = 40;
+    return Math.max(12, Math.min(96, n));
+  }
+
+  function isCoverPath(url) {
+    return typeof url === "string" && url.indexOf(COVER_PREFIX) === 0;
+  }
+
+  function knownTextCovers() {
+    var seen = {};
+    function add(url) { if (isCoverPath(url)) seen[url] = true; }
+    (window.__RD_TEXT_COVERS__ || []).forEach(add);
+    [window.__RD_CHANNEL_DATA__, api.store()].forEach(function (source) {
+      ((source && source.posts) || []).forEach(function (p) {
+        var cp = p && p.coverParams;
+        if (cp && cp.type === "text") add(cp.backgroundUrl);
+      });
+    });
+    return Object.keys(seen).sort();
+  }
+
+  /* http(s) gets a live directory listing from tools/serve.py, so newly dropped
+     files show up without regenerating the manifest; file:// uses the manifest */
+  function loadTextCovers() {
+    var local = knownTextCovers();
+    if (window.location.protocol === "file:") return Promise.resolve(local);
+    return fetch("/__list-covers", { credentials: "same-origin" }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (list) {
+      if (!Array.isArray(list)) return local;
+      var seen = {};
+      local.concat(list).forEach(function (url) { if (isCoverPath(url)) seen[url] = true; });
+      return Object.keys(seen).sort();
+    }).catch(function () { return local; });
+  }
+
+  function svgNode(tag, attrs) {
+    var node = document.createElementNS(SVG_NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    return node;
+  }
+
+  /* a cover card: 741x509 background canvas + content canvas, exactly the DOM
+     the feed builds for a text post */
+  function buildCoverCard(opts) {
+    var stage = el("div", { "class": "rd-cover-stage" });
+    var gradientId = "rd-cover-gradient-" + (++coverPreviewSeq);
+    var outer = svgNode("svg", {
+      "class": "SM_Lv0 KP3O0U",
+      viewBox: "0 0 " + COVER_W + " " + COVER_H,
+      width: COVER_W, height: COVER_H, focusable: "false", "aria-hidden": "true"
+    });
+    outer.style.setProperty("--text-cover-text-color", opts.textColor);
+    outer.style.setProperty("--text-cover-font-size", opts.fontSize + "px");
+
+    var defs = svgNode("defs");
+    var gradient = svgNode("linearGradient", { id: gradientId, x1: "0", y1: "0", x2: "0", y2: "1" });
+    var opacity = Math.max(0, Math.min(100, opts.maskOpacity == null ? 100 : opts.maskOpacity)) / 100;
+    var end = Math.max(1, Math.min(100, opts.maskRange == null ? 94 : opts.maskRange));
+    var solid = Math.min(38, end);
+    [[0, opacity], [solid, opacity], [end, 0]].forEach(function (pair) {
+      gradient.appendChild(svgNode("stop", {
+        offset: pair[0] + "%",
+        "stop-color": opts.gradient,
+        "stop-opacity": pair[1]
+      }));
+    });
+    defs.appendChild(gradient);
+    outer.appendChild(defs);
+
+    var background = svgNode("svg", {
+      "class": "acF2DO", viewBox: "0 0 741 509", width: "100%", height: "100%",
+      preserveAspectRatio: "none"
+    });
+    background.appendChild(svgNode("rect", { "class": "GAh5G_", width: COVER_W, height: COVER_H }));
+    if (opts.background) {
+      var image = svgNode("image", {
+        x: "0", y: "0", width: COVER_W, height: COVER_H, preserveAspectRatio: "none"
+      });
+      image.setAttribute("href", opts.background);
+      image.setAttributeNS(XLINK_NS, "xlink:href", opts.background);
+      image.addEventListener("error", function () {
+        if (image.parentNode) image.parentNode.removeChild(image);
+      });
+      background.appendChild(image);
+    }
+    /* the server bakes this wash into the uploaded cover; the preview draws it
+       over the raw background so the gradient behaves like the real card */
+    background.appendChild(svgNode("rect", {
+      x: "0", y: "0", width: COVER_W, height: COVER_H, fill: "url(#" + gradientId + ")"
+    }));
+    outer.appendChild(background);
+
+    var content = svgNode("svg", {
+      "class": "cHhgPi", viewBox: "0 0 741 509", width: "100%", height: "100%",
+      preserveAspectRatio: "xMidYMid meet"
+    });
+    var foreign = svgNode("foreignObject", { x: "0", y: "0", width: COVER_W, height: COVER_H });
+    var wrap = document.createElement("div");
+    wrap.className = "Z_wxUf";
+    var logo = document.createElement("img");
+    logo.className = "W6RWE0";
+    logo.src = COVER_LOGO;
+    logo.alt = "";
+    logo.draggable = false;
+    var text = document.createElement("div");
+    text.className = "nHGeUO";
+    /* the feed renders the title as rich markup (emojis, color, bold,
+       strikethrough), so the preview uses the same tokenizer/classes */
+    text.appendChild(markupNode(opts.title, opts.emojis, "hCI8vd"));
+    wrap.appendChild(logo);
+    wrap.appendChild(text);
+    foreign.appendChild(wrap);
+    content.appendChild(foreign);
+    outer.appendChild(content);
+
+    stage.appendChild(outer);
+    return stage;
+  }
+
+  /* The official service bakes coverParams into the image the feed shows as the
+     text-cover background (coverUrl). Do the same locally so a saved post looks
+     exactly like the preview: background + the same vertical gradient wash.
+     Returns null when the canvas cannot be exported (file:// images are
+     cross-origin); the caller then falls back to the raw background. */
+  function renderCoverImage(cp) {
+    return new Promise(function (resolve) {
+      var canvas = document.createElement("canvas");
+      canvas.width = COVER_W;
+      canvas.height = COVER_H;
+      var ctx = canvas.getContext("2d");
+      var done = false;
+      var timer = setTimeout(function () { finish(null); }, 5000);
+
+      function finish(url) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(url || null);
+      }
+
+      if (!ctx) { finish(null); return; }
+
+      function paintGradient() {
+        var hex = normalizeColor(cp.gradientColor) || "#23c7c9";
+        var r = parseInt(hex.slice(1, 3), 16);
+        var g = parseInt(hex.slice(3, 5), 16);
+        var b = parseInt(hex.slice(5, 7), 16);
+        var opacity = Math.max(0, Math.min(100, cp.maskOpacity == null ? 100 : cp.maskOpacity)) / 100;
+        var end = Math.max(1, Math.min(100, cp.maskRange == null ? 94 : cp.maskRange)) / 100;
+        var solid = Math.min(0.38, end);
+        var gradient = ctx.createLinearGradient(0, 0, 0, COVER_H);
+        gradient.addColorStop(0, "rgba(" + r + "," + g + "," + b + "," + opacity + ")");
+        gradient.addColorStop(solid, "rgba(" + r + "," + g + "," + b + "," + opacity + ")");
+        gradient.addColorStop(end, "rgba(" + r + "," + g + "," + b + ",0)");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, COVER_W, COVER_H);
+        var url = null;
+        try { url = canvas.toDataURL("image/jpeg", 0.85); } catch (e) { url = null; }
+        finish(url);
+      }
+
+      ctx.fillStyle = "#d9d9d9";
+      ctx.fillRect(0, 0, COVER_W, COVER_H);
+      if (!cp.backgroundUrl) { paintGradient(); return; }
+      var image = new Image();
+      image.onload = function () {
+        try { ctx.drawImage(image, 0, 0, COVER_W, COVER_H); } catch (e) {}
+        paintGradient();
+      };
+      image.onerror = paintGradient;
+      image.src = cp.backgroundUrl;
+    });
+  }
+
+  function coverPalette(value, swatches, onChange, fallback) {
+    var initial = normalizeColor(value) || normalizeColor(fallback) || "#23c7c9";
+    var current = initial;
+    var colorInput = el("input", { type: "color", value: initial, title: "自由选色" });
+    var hexInput = el("input", { type: "text", value: initial, spellcheck: "false" });
+    var palette = el("div", { "class": "rd-palette" });
+    var buttons = [];
+
+    function paint(hex, fire) {
+      var c = normalizeColor(hex);
+      if (!c) return false;
+      current = c;
+      colorInput.value = c;
+      hexInput.value = c;
+      buttons.forEach(function (b) { b.classList.toggle("on", b.dataset.color === c); });
+      if (fire) onChange(c);
+      return true;
+    }
+
+    swatches.forEach(function (hex) {
+      var swatch = el("button", {
+        type: "button", "class": "rd-swatch", title: hex, "data-color": hex,
+        style: "background:" + hex,
+        onclick: function () { paint(hex, true); }
+      });
+      buttons.push(swatch);
+      palette.appendChild(swatch);
+    });
+
+    colorInput.addEventListener("input", function () { paint(colorInput.value, true); });
+    colorInput.addEventListener("change", function () { paint(colorInput.value, true); });
+    hexInput.addEventListener("input", function () { paint(hexInput.value, true); });
+    hexInput.addEventListener("blur", function () {
+      if (!paint(hexInput.value, false)) hexInput.value = current;
+    });
+    hexInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); paint(hexInput.value, true); }
+    });
+    paint(initial, false);
+
+    return {
+      node: el("div", { "class": "rd-cover-color" }, [
+        palette,
+        el("div", { "class": "rd-color-row" }, [colorInput, hexInput])
+      ]),
+      get: function () { return normalizeColor(hexInput.value) || current; }
+    };
+  }
+
   function persist(msg) {
     var ok = api.save();
     if (!ok) {
@@ -635,11 +923,15 @@
         "class": "rd-content",
         placeholder: "正文内容（支持 :LlGU: 表情、[c=#5e5e5e]颜色[/c]、**粗体**、~~删除线~~）"
       }),
-      title: el("input", { type: "text", value: model.title || "", placeholder: "标题（文字帖用作封面坐标文字）" }),
-      bg: el("input", { type: "text", value: cp.backgroundUrl || "", placeholder: "文字帖封面背景图（可留空）" }),
-      gradient: el("input", { type: "text", value: cp.gradientColor || "#23c7c9" }),
-      textColor: el("input", { type: "text", value: cp.textColor || "#ffffff" }),
-      fontSize: el("input", { type: "text", value: cp.fontSize || 40 }),
+      title: el("textarea", {
+        "class": "rd-cover-title", rows: "2",
+        placeholder: "封面文字（文字帖用作封面坐标文字，可换行）"
+      }),
+      bg: el("input", {
+        type: "text", value: cp.backgroundUrl || "", "class": "rd-cover-link-input",
+        placeholder: "也可粘贴图片地址"
+      }),
+      fontSize: el("input", { type: "number", min: "12", max: "96", step: "1", value: String(cp.fontSize || 40) }),
       musicUrl: el("input", { type: "text", value: music ? music.url : "", placeholder: "音频地址（mp3 等）" }),
       musicName: el("input", { type: "text", value: music ? music.name || "" : "", placeholder: "曲名" }),
       musicArtist: el("input", { type: "text", value: music ? music.artist || "" : "", placeholder: "艺人" }),
@@ -647,7 +939,115 @@
       fav: el("input", { type: "checkbox" })
     };
     f.content.value = model.content || "";
+    f.title.value = model.title || "";
     f.fav.checked = !!model.isFavorited;
+
+    /* ---------- 文字帖封面：素材库 + 色板 + 实时预览 ---------- */
+    var gradientPicker = coverPalette(cp.gradientColor || "#23c7c9", COVER_GRADIENT_SWATCHES, updateCoverPreview);
+    var textPicker = coverPalette(cp.textColor || "#ffffff", COVER_TEXT_SWATCHES, updateCoverPreview, "#ffffff");
+    var previewStage = el("div");
+    var previewBox = el("div", { "class": "rd-cover-preview" }, [
+      el("div", { "class": "rd-cover-label" }, [
+        el("span", null, ["封面预览"]),
+        el("span", { "class": "rd-pane-hint" }, ["741×509 · 与频道卡片同结构"])
+      ]),
+      previewStage
+    ]);
+    var coverList = knownTextCovers();
+    var bgStrip = el("div", { "class": "rd-cover-bgs" });
+    var linkRow = el("div", { "class": "rd-cover-link", style: "display:none" }, [
+      el("label", null, ["链接"]),
+      f.bg
+    ]);
+
+    function toggleLink() {
+      var show = linkRow.style.display === "none";
+      linkRow.style.display = show ? "flex" : "none";
+      if (show) {
+        f.bg.focus();
+        try { f.bg.select(); } catch (e) {}
+      }
+    }
+
+    function afterBgChange() {
+      renderBgStrip();
+      updateCoverPreview();
+    }
+
+    function renderBgStrip() {
+      bgStrip.innerHTML = "";
+      var current = f.bg.value.trim();
+      var list = coverList.slice();
+      if (current && list.indexOf(current) === -1) list.unshift(current);
+      bgStrip.appendChild(el("button", {
+        type: "button", "class": "rd-cover-thumb rd-cover-none" + (current ? "" : " on"),
+        title: "不使用背景图",
+        onclick: function () { f.bg.value = ""; afterBgChange(); }
+      }, [el("span", null, ["无背景"])]));
+      list.forEach(function (url, i) {
+        bgStrip.appendChild(el("button", {
+          type: "button", "class": "rd-cover-thumb" + (url === current ? " on" : ""),
+          title: "选择这张背景图", "aria-label": "背景图 " + (i + 1),
+          onclick: function () { f.bg.value = url; afterBgChange(); }
+        }, [el("img", { src: url, alt: "背景图", draggable: "false" })]));
+      });
+      bgStrip.appendChild(el("button", {
+        type: "button", "class": "rd-cover-thumb rd-cover-upload", title: "上传背景图",
+        onclick: function () {
+          pickFile("image/*").then(function (file) {
+            if (!file) return;
+            readImage(file).then(function (r) {
+              f.bg.value = r.url;
+              afterBgChange();
+              toast("背景图已载入");
+            });
+          });
+        }
+      }, [el("b", null, ["+"]), el("span", null, ["上传"])]));
+    }
+
+    function updateCoverPreview() {
+      previewStage.innerHTML = "";
+      previewStage.appendChild(buildCoverCard({
+        background: f.bg.value.trim(),
+        gradient: gradientPicker.get(),
+        textColor: textPicker.get(),
+        fontSize: coverFontSize(f.fontSize.value),
+        maskRange: cp.maskRange,
+        maskOpacity: cp.maskOpacity,
+        title: f.title.value,
+        emojis: emojis
+      }));
+    }
+
+    f.title.addEventListener("input", updateCoverPreview);
+    f.fontSize.addEventListener("input", updateCoverPreview);
+    f.fontSize.addEventListener("blur", function () {
+      f.fontSize.value = String(coverFontSize(f.fontSize.value));
+      updateCoverPreview();
+    });
+    f.bg.addEventListener("input", updateCoverPreview);
+    f.bg.addEventListener("change", function () { renderBgStrip(); updateCoverPreview(); });
+
+    renderBgStrip();
+    updateCoverPreview();
+    loadTextCovers().then(function (list) {
+      coverList = list;
+      renderBgStrip();
+    });
+
+    /* The title is one field, but it lives in two places: inside the text-cover
+       block for text posts (it is the cover text) and above the body for
+       picture/music posts (it is the card title). The same DOM node is moved
+       instead of keeping two inputs in sync. */
+    var titleLabel = el("span", null, ["标题 / 封面文字"]);
+    var titleHint = el("span", { "class": "rd-pane-hint" }, ["文字帖用作封面文字，可换行；留空则只显示 Logo"]);
+    var titleField = el("div", { "class": "rd-cover-title-field" }, [
+      el("div", { "class": "rd-cover-label" }, [titleLabel, titleHint]),
+      f.title
+    ]);
+    var titleSlot = el("div", { "class": "rd-type-title" });
+    var coverTitleHost = el("div");
 
     var imgBox = el("div", { "class": "rd-imgs" });
     function renderImages() {
@@ -673,18 +1073,7 @@
       catBox.appendChild(el("span", { "class": "rd-hint" }, ["暂无分类，可在“分类”页添加"]));
     }
 
-    var body = el("div", { "class": "bd" }, [
-      row("类型", f.type),
-      row("用户名", f.name),
-      row("头像", f.avatar, btn("上传头像", function () {
-        pickFile("image/*").then(function (file) {
-          if (!file) return;
-          readImage(file).then(function (r) { f.avatar.value = r.url; toast("头像已载入"); });
-        });
-      })),
-      el("div", { "class": "rd-sec" }, ["正文"]),
-      contentEditor(f.content, emojis),
-      row("标题", f.title),
+    var imageSection = el("div", { "class": "rd-type-section", "data-kind": "pic" }, [
       el("div", { "class": "rd-sec" }, ["图片（图片帖取第一张作封面）"]),
       imgBox,
       el("div", { "class": "rd-row" }, [
@@ -703,17 +1092,44 @@
             readImage(file).then(function (r) { images.push(r); renderImages(); toast("图片已载入"); });
           });
         })
-      ]),
+      ])
+    ]);
+
+    var textSection = el("div", { "class": "rd-type-section", "data-kind": "text" }, [
       el("div", { "class": "rd-sec" }, ["文字帖封面"]),
-      row("背景图", f.bg, btn("上传", function () {
-        pickFile("image/*").then(function (file) {
-          if (!file) return;
-          readImage(file).then(function (r) { f.bg.value = r.url; });
-        });
-      })),
-      row("渐变色", f.gradient),
-      row("文字色", f.textColor),
-      row("字号", f.fontSize),
+      el("div", { "class": "rd-cover" }, [
+        coverTitleHost,
+        el("div", null, [
+          el("div", { "class": "rd-cover-label" }, [
+            el("span", null, ["背景图"]),
+            el("span", { "class": "rd-cover-label-right" }, [
+              el("span", { "class": "rd-pane-hint" }, ["点缩略图选择，或上传"]),
+              el("button", { type: "button", "class": "rd-link-toggle", onclick: toggleLink }, ["链接"])
+            ])
+          ]),
+          bgStrip,
+          linkRow
+        ]),
+        el("div", { "class": "rd-cover-cols" }, [
+          el("div", null, [
+            el("div", { "class": "rd-cover-label" }, [el("span", null, ["渐变色"])]),
+            gradientPicker.node
+          ]),
+          el("div", null, [
+            el("div", { "class": "rd-cover-label" }, [el("span", null, ["文字色"])]),
+            textPicker.node
+          ])
+        ]),
+        el("div", { "class": "rd-cover-size" }, [
+          el("label", null, ["字号"]),
+          f.fontSize,
+          el("span", { "class": "rd-pane-hint" }, ["px · 12–96"])
+        ]),
+        previewBox
+      ])
+    ]);
+
+    var musicSection = el("div", { "class": "rd-type-section", "data-kind": "music" }, [
       el("div", { "class": "rd-sec" }, ["音乐帖"]),
       row("音频", f.musicUrl, btn("上传", function () {
         pickFile("audio/*").then(function (file) {
@@ -728,25 +1144,80 @@
       })),
       row("曲名", f.musicName),
       row("艺人", f.musicArtist),
-      row("时长(秒)", f.musicDur),
+      row("时长(秒)", f.musicDur)
+    ]);
+
+    var body = el("div", { "class": "bd" }, [
+      row("类型", f.type),
+      row("用户名", f.name),
+      row("头像", f.avatar, btn("上传头像", function () {
+        pickFile("image/*").then(function (file) {
+          if (!file) return;
+          readImage(file).then(function (r) { f.avatar.value = r.url; toast("头像已载入"); });
+        });
+      })),
+      titleSlot,
+      el("div", { "class": "rd-sec" }, ["正文"]),
+      contentEditor(f.content, emojis),
+      imageSection,
+      textSection,
+      musicSection,
       el("div", { "class": "rd-sec" }, ["其他"]),
       row("分类", catBox),
       row("收藏", f.fav)
     ]);
 
+    /* only the block that belongs to the selected post type stays visible */
+    function syncTypeSections() {
+      var type = f.type.value;
+      if (type === "text") {
+        coverTitleHost.appendChild(titleField);
+        titleLabel.textContent = "标题 / 封面文字";
+        titleHint.textContent = "文字帖用作封面文字，可换行；留空则只显示 Logo";
+        f.title.placeholder = "封面文字（文字帖用作封面坐标文字，可换行）";
+      } else {
+        titleSlot.appendChild(titleField);
+        titleLabel.textContent = "标题";
+        titleHint.textContent = "显示在卡片标题处";
+        f.title.placeholder = "标题（显示在卡片标题处）";
+      }
+      imageSection.style.display = type === "pic" ? "" : "none";
+      textSection.style.display = type === "text" ? "" : "none";
+      musicSection.style.display = type === "music" ? "" : "none";
+      if (type === "text") updateCoverPreview();
+    }
+    f.type.addEventListener("change", syncTypeSections);
+    syncTypeSections();
+
     var mask = document.getElementById("rd-ed-mask");
     mask.innerHTML = "";
+    var cancelBtn = btn("取消", function () { mask.className = ""; });
+    var saveBtn = btn("保存", function () { savePost(); }, "primary");
+    var saving = false;
     mask.appendChild(el("div", { id: "rd-ed-form" }, [
       el("div", { "class": "hd" }, [isNew ? "新增帖子" : "编辑帖子"]),
       body,
       el("div", { "class": "ft" }, [
-        btn("取消", function () { mask.className = ""; }),
-        btn("保存", function () { savePost(); }, "primary")
+        cancelBtn,
+        saveBtn
       ])
     ]));
     mask.className = "open";
 
+    function commitPost(next) {
+      var store = api.store();
+      var idx = -1;
+      for (var i = 0; i < store.posts.length; i++) {
+        if (String(store.posts[i].id) === String(next.id)) { idx = i; break; }
+      }
+      if (idx >= 0) store.posts[idx] = next; else store.posts.unshift(next);
+      mask.className = "";
+      persist(isNew ? "已新增帖子" : "已更新帖子");
+    }
+
     function savePost() {
+      if (saving) return;
+      saving = true;
       var type = f.type.value;
       var assets = images.map(function (im) {
         return { type: "image", url: im.url, width: im.width || 0, height: im.height || 0 };
@@ -773,9 +1244,9 @@
           type: "text",
           coordinateText: f.title.value,
           backgroundUrl: f.bg.value.trim(),
-          gradientColor: f.gradient.value.trim() || "#23c7c9",
-          textColor: f.textColor.value.trim() || "#ffffff",
-          fontSize: parseInt(f.fontSize.value, 10) || 40,
+          gradientColor: gradientPicker.get() || "#23c7c9",
+          textColor: textPicker.get() || "#ffffff",
+          fontSize: coverFontSize(f.fontSize.value),
           maskRange: 94,
           maskOpacity: 100,
           backgroundBlur: 0
@@ -812,14 +1283,23 @@
         isNew: false,
         seed: false
       };
-      var store = api.store();
-      var idx = -1;
-      for (var i = 0; i < store.posts.length; i++) {
-        if (String(store.posts[i].id) === String(next.id)) { idx = i; break; }
-      }
-      if (idx >= 0) store.posts[idx] = next; else store.posts.unshift(next);
-      mask.className = "";
-      persist(isNew ? "已新增帖子" : "已更新帖子");
+
+      if (type !== "text") { commitPost(next); return; }
+
+      /* bake the text cover once, so the feed background matches the preview */
+      saveBtn.disabled = true;
+      cancelBtn.disabled = true;
+      saveBtn.textContent = "保存中…";
+      renderCoverImage(coverParams).catch(function () { return null; }).then(function (baked) {
+        if (baked) {
+          next.coverUrl = baked;
+          next.coverAspectRatio = COVER_W / COVER_H;
+        } else if (coverParams.backgroundUrl) {
+          next.coverUrl = coverParams.backgroundUrl;
+          next.coverAspectRatio = COVER_W / COVER_H;
+        }
+        commitPost(next);
+      });
     }
   }
 
