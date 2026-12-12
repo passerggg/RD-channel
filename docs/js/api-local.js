@@ -17,18 +17,24 @@
      here instead of data/dataset.js so that updating the official dataset keeps it. */
   var DEMO_POST_ID = "DemoTerminalPost001";
 
+  /* The sample post's text cover, pinned to this exact file on purpose (it happens to be
+     the first entry of data/text-covers.js today) - not resolved from that manifest at
+     runtime, so regenerating the manifest never changes the sample post's cover. */
+  var DEMO_COVER =
+    "assets/media/text-cover/8b5c9e562923b8d221eed73eb67f6124ec94d70edbefc864ad24d481d5699375.png";
+
   function demoPost() {
     return {
       id: DEMO_POST_ID,
       type: "text",
-      title: null,
+      title: "Somewhere...\n某个角落里...",
       content: ":1xNn::1xNn::1xNn:这里，怎么有一台终端？",
       coverUrl: null,
       coverAspectRatio: null,
       coverParams: {
         type: "text",
         coordinateText: "",
-        backgroundUrl: "",
+        backgroundUrl: DEMO_COVER,
         gradientColor: "#23c7c9",
         textColor: "#ffffff",
         fontSize: 40,
